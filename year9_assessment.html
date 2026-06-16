@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 9 Mathematics — Sample Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-mid: #4a4a6a;
+    --ink-light: #8888aa;
+    --page: #fafaf7;
+    --surface: #ffffff;
+    --rule: #e2e2ee;
+    --accent: #3d5a99;
+    --accent-light: #eef1f9;
+    --mark: #2a7a5a;
+    --mark-light: #edf6f1;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--page);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Load animation ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.4s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.55s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .cover-sub {
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.55s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .cover-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.55s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.55s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .meta-cell {
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+  .meta-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .meta-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .name-input {
+    border: none;
+    border-bottom: 1.5px solid var(--rule);
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 100%;
+    padding: 2px 0;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .name-input:focus { border-color: var(--accent); }
+
+  .start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.6rem;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    animation: fadeUp 0.55s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .start-btn:hover { background: var(--accent); transform: translateY(-1px); }
+  .start-btn svg { width: 16px; height: 16px; }
+
+  /* ── Paper ── */
+  .paper {
+    display: none;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+  .paper.visible { display: block; animation: fadeIn 0.5s ease both; }
+
+  .paper-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .paper-header h1 {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+  .paper-header-right {
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+  .paper-header-right strong { color: var(--ink); }
+
+  /* ── Section ── */
+  .section { margin-bottom: 3rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── Question ── */
+  .question {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .question:last-child { border-bottom: none; }
+  .q-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-light);
+    padding-top: 2px;
+    font-weight: 500;
+  }
+  .q-content { }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .q-text strong { font-weight: 500; }
+
+  /* Diagram */
+  .diagram {
+    background: var(--accent-light);
+    border: 1px solid #d0d8ee;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.75rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram svg { display: block; max-width: 100%; }
+
+  /* Answer areas */
+  .ans-line {
+    display: block;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+    width: 100%;
+    max-width: 260px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    padding: 6px 0;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-top: 4px;
+  }
+  .ans-line:focus { border-color: var(--accent); }
+
+  .ans-box {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: transparent;
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    padding: 10px 12px;
+    outline: none;
+    resize: vertical;
+    margin-top: 6px;
+    min-height: 70px;
+    transition: border-color 0.2s;
+  }
+  .ans-box:focus { border-color: var(--accent); }
+
+  .sub-part { margin-top: 0.75rem; }
+  .sub-label {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--ink-mid);
+    margin-bottom: 2px;
+  }
+
+  /* Marks */
+  .marks-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--mark);
+    background: var(--mark-light);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Working lines */
+  .working-lines { margin-top: 8px; }
+  .working-lines hr {
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 18px;
+  }
+
+  /* Number line */
+  .numberline-wrap { margin: 0.75rem 0; }
+
+  /* Total */
+  .total-row {
+    text-align: right;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media print {
+    .start-btn, .cover { display: none !important; }
+    .paper { display: block !important; padding: 1rem; }
+    .diagram { break-inside: avoid; }
+    .question { break-inside: avoid; }
+  }
+
+  @media (max-width: 540px) {
+    .cover { padding: 2.5rem 1.25rem; }
+    .paper { padding: 2rem 1.25rem 4rem; }
+    .paper-header { flex-direction: column; align-items: flex-start; }
+    .paper-header-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════════════════════════════ -->
+<div class="cover" id="cover">
+  <p class="cover-eyebrow">Mathematics &mdash; Year 9</p>
+  <h1 class="cover-title">Sample<br>Assessment</h1>
+  <p class="cover-sub">23 questions &nbsp;&middot;&nbsp; 50 marks &nbsp;&middot;&nbsp; 60 minutes</p>
+  <div class="cover-rule"></div>
+
+  <div class="cover-meta" style="animation-delay:0.4s">
+    <div class="meta-cell">
+      <div class="meta-label">Name</div>
+      <input class="name-input" id="student-name" placeholder="Enter your name" autocomplete="off"/>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Date</div>
+      <div class="meta-value" id="today-date"></div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Total marks</div>
+      <div class="meta-value">50</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Time allowed</div>
+      <div class="meta-value">60 minutes</div>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startPaper()">
+    Begin assessment
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 8h10M9 4l4 4-4 4"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ══ PAPER ══════════════════════════════════════════════════════════ -->
+<div class="paper" id="paper">
+
+  <div class="paper-header">
+    <h1>Year 9 Mathematics</h1>
+    <div class="paper-header-right">
+      <div>Name: <strong id="display-name">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong></div>
+      <div>Date: <strong id="display-date"></strong></div>
+      <div>Total: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / <strong>50</strong></div>
+    </div>
+  </div>
+
+  <!-- ── Section A ──────────────────────────────────────────────── -->
+  <div class="section fade-up" style="animation-delay:0.05s">
+    <div class="section-label">Section A</div>
+    <div class="section-title">Number</div>
+
+    <!-- Q1 -->
+    <div class="question">
+      <div class="q-num">1</div>
+      <div class="q-content">
+        <p class="q-text">Round 0.08472 &nbsp;<strong>(a)</strong> to 2 decimal places &nbsp;<strong>(b)</strong> to 3 significant figures.</p>
+        <div class="sub-part"><div class="sub-label">(a)</div><input class="ans-line" placeholder="answer"/></div>
+        <div class="sub-part"><div class="sub-label">(b)</div><input class="ans-line" placeholder="answer"/></div>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+      <div class="q-num">2</div>
+      <div class="q-content">
+        <p class="q-text">Write 360 as a product of its prime factors. Use your answer to find the HCF of 360 and 252.</p>
+        <!-- Venn diagram -->
+        <div class="diagram">
+          <svg width="340" height="150" viewBox="0 0 340 150" font-family="DM Sans, sans-serif">
+            <circle cx="130" cy="75" r="60" fill="#dce6f5" stroke="#3d5a99" stroke-width="1.2" opacity="0.7"/>
+            <circle cx="210" cy="75" r="60" fill="#d5eee5" stroke="#2a7a5a" stroke-width="1.2" opacity="0.7"/>
+            <text x="90" y="60" font-size="11" fill="#1a2a4a" text-anchor="middle">360</text>
+            <text x="170" y="55" font-size="11" fill="#333" text-anchor="middle">HCF</text>
+            <text x="250" y="60" font-size="11" fill="#1a3a2a" text-anchor="middle">252</text>
+            <text x="90" y="82" font-size="10" fill="#3d5a99" text-anchor="middle">factors of</text>
+            <text x="90" y="96" font-size="10" fill="#3d5a99" text-anchor="middle">360 only</text>
+            <text x="170" y="82" font-size="10" fill="#555" text-anchor="middle">common</text>
+            <text x="170" y="96" font-size="10" fill="#555" text-anchor="middle">factors</text>
+            <text x="250" y="82" font-size="10" fill="#2a7a5a" text-anchor="middle">factors of</text>
+            <text x="250" y="96" font-size="10" fill="#2a7a5a" text-anchor="middle">252 only</text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="3" placeholder="Show your working here…"></textarea>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+      <div class="q-num">3</div>
+      <div class="q-content">
+        <p class="q-text">Write these numbers in order from smallest to largest:</p>
+        <p class="q-text" style="font-family:var(--mono);font-size:14px;letter-spacing:0.03em">3.2 &times; 10<sup>&minus;2</sup> &nbsp;&nbsp;&nbsp; 4.5 &times; 10<sup>&minus;3</sup> &nbsp;&nbsp;&nbsp; 1.1 &times; 10<sup>&minus;1</sup></p>
+        <input class="ans-line" style="max-width:100%" placeholder="smallest → largest"/>
+        <span class="marks-tag">1 mark</span>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question">
+      <div class="q-num">4</div>
+      <div class="q-content">
+        <p class="q-text">Calculate &nbsp;<strong>(2.4 &times; 10<sup>5</sup>) &times; (3 &times; 10<sup>&minus;2</sup>)</strong>. Give your answer in standard form.</p>
+        <input class="ans-line" placeholder="answer"/>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question">
+      <div class="q-num">5</div>
+      <div class="q-content">
+        <p class="q-text">Estimate the value of &nbsp;<strong>(4.87 &times; 19.3) &div; 0.52</strong> &nbsp;by rounding each number to 1 significant figure. Show your working.</p>
+        <textarea class="ans-box" rows="2" placeholder="Working and estimate…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question">
+      <div class="q-num">6</div>
+      <div class="q-content">
+        <p class="q-text">Calculate &nbsp;<strong>2&frac13; &div; 1&frac34;</strong>. Give your answer as a mixed number in its simplest form.</p>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q7 Bounds -->
+    <div class="question">
+      <div class="q-num">7</div>
+      <div class="q-content">
+        <p class="q-text">A length is measured as 8.4 cm, rounded to 1 decimal place. Write down the upper and lower bounds of this length.</p>
+        <!-- Bounds diagram -->
+        <div class="diagram">
+          <svg width="360" height="70" viewBox="0 0 360 70" font-family="DM Sans, sans-serif">
+            <line x1="40" y1="35" x2="320" y2="35" stroke="#3d5a99" stroke-width="1.5"/>
+            <line x1="40" y1="25" x2="40" y2="45" stroke="#3d5a99" stroke-width="1.5"/>
+            <line x1="320" y1="25" x2="320" y2="45" stroke="#3d5a99" stroke-width="1.5"/>
+            <line x1="180" y1="20" x2="180" y2="50" stroke="#2a7a5a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <rect x="40" y="28" width="280" height="14" fill="#3d5a99" opacity="0.1" rx="2"/>
+            <text x="40" y="60" font-size="11" fill="#3d5a99" text-anchor="middle">lower bound</text>
+            <text x="180" y="15" font-size="11" fill="#2a7a5a" text-anchor="middle">8.4 cm (rounded)</text>
+            <text x="320" y="60" font-size="11" fill="#3d5a99" text-anchor="middle">upper bound</text>
+            <text x="40" y="20" font-size="11" fill="#555" text-anchor="middle">?</text>
+            <text x="320" y="20" font-size="11" fill="#555" text-anchor="middle">?</text>
+          </svg>
+        </div>
+        <div class="sub-part"><div class="sub-label">Lower bound</div><input class="ans-line" placeholder="cm"/></div>
+        <div class="sub-part"><div class="sub-label">Upper bound</div><input class="ans-line" placeholder="cm"/></div>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Section B ──────────────────────────────────────────────── -->
+  <div class="section fade-up" style="animation-delay:0.1s">
+    <div class="section-label">Section B</div>
+    <div class="section-title">Algebra</div>
+
+    <!-- Q8 -->
+    <div class="question">
+      <div class="q-num">8</div>
+      <div class="q-content">
+        <p class="q-text">Solve &nbsp;<strong>5(2x &minus; 3) = 4x + 9</strong></p>
+        <textarea class="ans-box" rows="4" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q9 Rectangle -->
+    <div class="question">
+      <div class="q-num">9</div>
+      <div class="q-content">
+        <p class="q-text">The perimeter of this rectangle is 58 cm. Form an equation and solve it to find x.</p>
+        <div class="diagram">
+          <svg width="300" height="130" viewBox="0 0 300 130" font-family="DM Sans, sans-serif">
+            <rect x="50" y="20" width="200" height="90" fill="none" stroke="#3d5a99" stroke-width="1.8" rx="2"/>
+            <text x="150" y="14" font-size="12" fill="#1a1a2e" text-anchor="middle">(3x + 2) cm</text>
+            <text x="150" y="122" font-size="12" fill="#1a1a2e" text-anchor="middle">(3x + 2) cm</text>
+            <text x="22" y="68" font-size="12" fill="#1a1a2e" text-anchor="middle" transform="rotate(-90,22,68)">(x &minus; 1) cm</text>
+            <text x="278" y="68" font-size="12" fill="#1a1a2e" text-anchor="middle" transform="rotate(90,278,68)">(x &minus; 1) cm</text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="3" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question">
+      <div class="q-num">10</div>
+      <div class="q-content">
+        <p class="q-text">Rearrange &nbsp;<strong>v = u + at</strong> &nbsp;to make <em>t</em> the subject.</p>
+        <input class="ans-line" placeholder="t = …"/>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question">
+      <div class="q-num">11</div>
+      <div class="q-content">
+        <p class="q-text">Expand and simplify &nbsp;<strong>(x + 5)(x &minus; 3)</strong></p>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question">
+      <div class="q-num">12</div>
+      <div class="q-content">
+        <p class="q-text">Factorise fully &nbsp;<strong>12x<sup>2</sup> &minus; 8x</strong></p>
+        <input class="ans-line" placeholder="answer"/>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question">
+      <div class="q-num">13</div>
+      <div class="q-content">
+        <p class="q-text">Simplify using the laws of indices:</p>
+        <p class="q-text" style="font-family:var(--mono);font-size:13px">(a) x<sup>5</sup> &div; x<sup>2</sup> &nbsp;&nbsp;&nbsp; (b) (y<sup>3</sup>)<sup>4</sup> &nbsp;&nbsp;&nbsp; (c) 3a<sup>2</sup>b &times; 4ab<sup>3</sup></p>
+        <div class="sub-part"><div class="sub-label">(a)</div><input class="ans-line" placeholder="answer"/></div>
+        <div class="sub-part"><div class="sub-label">(b)</div><input class="ans-line" placeholder="answer"/></div>
+        <div class="sub-part"><div class="sub-label">(c)</div><input class="ans-line" placeholder="answer"/></div>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question">
+      <div class="q-num">14</div>
+      <div class="q-content">
+        <p class="q-text">Solve these simultaneous equations:</p>
+        <p class="q-text" style="font-family:var(--mono);font-size:13px">3x + 2y = 16<br>5x &minus; 2y = 8</p>
+        <textarea class="ans-box" rows="4" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q15 Inequality / number line -->
+    <div class="question">
+      <div class="q-num">15</div>
+      <div class="q-content">
+        <p class="q-text">Solve the inequality &nbsp;<strong>3n + 2 &lt; 17</strong> &nbsp;and show the solution on the number line below.</p>
+        <div class="diagram">
+          <svg width="340" height="60" viewBox="0 0 340 60" font-family="DM Sans, sans-serif">
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6" fill="none" stroke="#3d5a99" stroke-width="1"/>
+              </marker>
+              <marker id="arrl" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+                <path d="M0,0 L6,3 L0,6" fill="none" stroke="#3d5a99" stroke-width="1"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="30" x2="320" y2="30" stroke="#3d5a99" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arrl)"/>
+            <!-- ticks and labels -->
+            <g font-size="11" fill="#555" text-anchor="middle">
+              <line x1="70" y1="25" x2="70" y2="35" stroke="#888" stroke-width="1"/>  <text x="70" y="48">1</text>
+              <line x1="120" y1="25" x2="120" y2="35" stroke="#888" stroke-width="1"/> <text x="120" y="48">2</text>
+              <line x1="170" y1="25" x2="170" y2="35" stroke="#888" stroke-width="1"/> <text x="170" y="48">3</text>
+              <line x1="220" y1="25" x2="220" y2="35" stroke="#888" stroke-width="1"/> <text x="220" y="48">4</text>
+              <line x1="270" y1="25" x2="270" y2="35" stroke="#888" stroke-width="1"/> <text x="270" y="48">5</text>
+              <line x1="320" y1="25" x2="320" y2="35" stroke="#888" stroke-width="1"/> <text x="320" y="48">6</text>
+            </g>
+          </svg>
+        </div>
+        <div class="sub-part"><div class="sub-label">Solve</div><textarea class="ans-box" rows="2" placeholder="Working…"></textarea></div>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Section C ──────────────────────────────────────────────── -->
+  <div class="section fade-up" style="animation-delay:0.15s">
+    <div class="section-label">Section C</div>
+    <div class="section-title">Graphs</div>
+
+    <!-- Q16 -->
+    <div class="question">
+      <div class="q-num">16</div>
+      <div class="q-content">
+        <p class="q-text">A line has equation &nbsp;<strong>y = 3x &minus; 4</strong>.</p>
+        <!-- Axes diagram -->
+        <div class="diagram">
+          <svg width="200" height="180" viewBox="-10 -90 200 180" font-family="DM Sans, sans-serif" font-size="11">
+            <defs>
+              <marker id="ax" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6" fill="#888"/>
+              </marker>
+            </defs>
+            <line x1="0" y1="0" x2="180" y2="0" stroke="#ccc" stroke-width="1" marker-end="url(#ax)"/>
+            <line x1="90" y1="85" x2="90" y2="-85" stroke="#ccc" stroke-width="1" marker-end="url(#ax)"/>
+            <text x="182" y="4" fill="#888">x</text>
+            <text x="92" y="-80" fill="#888">y</text>
+            <!-- grid lines -->
+            <g stroke="#eee" stroke-width="0.5">
+              <line x1="60" y1="-80" x2="60" y2="80"/>
+              <line x1="120" y1="-80" x2="120" y2="80"/>
+              <line x1="150" y1="-80" x2="150" y2="80"/>
+              <line x1="30" y1="-80" x2="30" y2="80"/>
+              <line x1="0" y1="-60" x2="180" y2="-60"/>
+              <line x1="0" y1="-30" x2="180" y2="-30"/>
+              <line x1="0" y1="30" x2="180" y2="30"/>
+              <line x1="0" y1="60" x2="180" y2="60"/>
+            </g>
+            <!-- y=3x-4 line: at x=1 (px=90+30=120), y=−1 (py=0+10=10); at x=−1 (px=60), y=−7 (py=70) -->
+            <line x1="63" y1="73" x2="150" y2="-47" stroke="#3d5a99" stroke-width="1.8"/>
+            <text x="152" y="-50" fill="#3d5a99" font-size="10">y = 3x − 4</text>
+          </svg>
+        </div>
+        <div class="sub-part"><div class="sub-label">(a) State the gradient.</div><input class="ans-line" placeholder="gradient = "/></div>
+        <div class="sub-part"><div class="sub-label">(b) State the y-intercept.</div><input class="ans-line" placeholder="y-intercept = "/></div>
+        <div class="sub-part"><div class="sub-label">(c) Write the equation of a line parallel to y = 3x − 4 passing through (0, 7).</div><input class="ans-line" placeholder="y = …" style="max-width:180px"/></div>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Section D ──────────────────────────────────────────────── -->
+  <div class="section fade-up" style="animation-delay:0.2s">
+    <div class="section-label">Section D</div>
+    <div class="section-title">Geometry</div>
+
+    <!-- Q17 Circle -->
+    <div class="question">
+      <div class="q-num">17</div>
+      <div class="q-content">
+        <p class="q-text">A circle has diameter 9.4 cm. Calculate its circumference and area. Give both answers to 1 decimal place.</p>
+        <div class="diagram">
+          <svg width="180" height="160" viewBox="0 0 180 160" font-family="DM Sans, sans-serif">
+            <circle cx="90" cy="80" r="60" fill="#eef1f9" stroke="#3d5a99" stroke-width="1.8"/>
+            <line x1="30" y1="80" x2="150" y2="80" stroke="#3d5a99" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="80" r="3" fill="#3d5a99"/>
+            <text x="90" y="72" font-size="11" fill="#3d5a99" text-anchor="middle">d = 9.4 cm</text>
+            <text x="90" y="148" font-size="10" fill="#888" text-anchor="middle">C = ? &nbsp;&nbsp; A = ?</text>
+          </svg>
+        </div>
+        <div class="sub-part"><div class="sub-label">Circumference</div><input class="ans-line" placeholder="cm"/></div>
+        <div class="sub-part"><div class="sub-label">Area</div><input class="ans-line" placeholder="cm²"/></div>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q18 Cylinder -->
+    <div class="question">
+      <div class="q-num">18</div>
+      <div class="q-content">
+        <p class="q-text">A cylinder has radius 3 cm and height 10 cm. Calculate its <strong>(a)</strong> volume and <strong>(b)</strong> total surface area. Give answers to 1 d.p.</p>
+        <div class="diagram">
+          <svg width="220" height="160" viewBox="0 0 220 160" font-family="DM Sans, sans-serif">
+            <!-- cylinder body -->
+            <rect x="60" y="35" width="100" height="100" fill="#eef1f9" stroke="#3d5a99" stroke-width="1.5"/>
+            <!-- top ellipse -->
+            <ellipse cx="110" cy="35" rx="50" ry="14" fill="#d5e2f5" stroke="#3d5a99" stroke-width="1.5"/>
+            <!-- bottom ellipse (front half) -->
+            <path d="M60,135 a50,14 0 0,0 100,0" fill="none" stroke="#3d5a99" stroke-width="1.5"/>
+            <!-- labels -->
+            <line x1="60" y1="35" x2="42" y2="35" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="60" y1="135" x2="42" y2="135" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="42" y1="35" x2="42" y2="135" stroke="#888" stroke-width="1"/>
+            <text x="28" y="88" font-size="11" fill="#555" text-anchor="middle">10 cm</text>
+            <!-- radius -->
+            <line x1="110" y1="35" x2="160" y2="35" stroke="#2a7a5a" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="138" y="28" font-size="11" fill="#2a7a5a" text-anchor="middle">3 cm</text>
+          </svg>
+        </div>
+        <div class="sub-part"><div class="sub-label">(a) Volume</div><input class="ans-line" placeholder="cm³"/></div>
+        <div class="sub-part"><div class="sub-label">(b) Surface area</div><input class="ans-line" placeholder="cm²"/></div>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q19 Polygon -->
+    <div class="question">
+      <div class="q-num">19</div>
+      <div class="q-content">
+        <p class="q-text">A regular polygon has an exterior angle of 24°. How many sides does it have? What is each interior angle?</p>
+        <div class="diagram">
+          <svg width="200" height="160" viewBox="0 0 200 160" font-family="DM Sans, sans-serif">
+            <!-- 15-gon approximated as circle for illustration -->
+            <polygon points="100,18 121,20 140,27 155,39 165,55 169,73 166,91 158,107 144,119 127,126 109,128 91,126 73,119 59,107 51,91 48,73 52,55 62,39 77,27 96,20" fill="#eef1f9" stroke="#3d5a99" stroke-width="1.5"/>
+            <!-- exterior angle arc at top-right vertex -->
+            <path d="M121,20 L140,27" stroke="#3d5a99" stroke-width="1"/>
+            <path d="M121,20 L128,5" stroke="#2a7a5a" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <path d="M125,12 a12,12 0 0,1 10,10" fill="none" stroke="#2a7a5a" stroke-width="1"/>
+            <text x="145" y="12" font-size="10" fill="#2a7a5a">24°</text>
+            <text x="100" y="88" font-size="11" fill="#555" text-anchor="middle">interior = ?°</text>
+            <text x="100" y="104" font-size="11" fill="#555" text-anchor="middle">sides = ?</text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Section E ──────────────────────────────────────────────── -->
+  <div class="section fade-up" style="animation-delay:0.25s">
+    <div class="section-label">Section E</div>
+    <div class="section-title">Ratio, proportion and rates</div>
+
+    <!-- Q20 Speed -->
+    <div class="question">
+      <div class="q-num">20</div>
+      <div class="q-content">
+        <p class="q-text">A car travels 135 miles in 2 hours 15 minutes. Calculate its average speed in mph.</p>
+        <div class="diagram">
+          <svg width="280" height="70" viewBox="0 0 280 70" font-family="DM Sans, sans-serif">
+            <!-- SDT triangle -->
+            <polygon points="140,8 80,60 200,60" fill="none" stroke="#3d5a99" stroke-width="1.5"/>
+            <line x1="80" y1="60" x2="200" y2="60" stroke="#3d5a99" stroke-width="1.5"/>
+            <line x1="140" y1="34" x2="80" y2="34" stroke="#3d5a99" stroke-width="0.8"/>
+            <line x1="140" y1="34" x2="200" y2="34" stroke="#3d5a99" stroke-width="0.8"/>
+            <text x="140" y="26" font-size="13" fill="#1a1a2e" text-anchor="middle" font-weight="500">D</text>
+            <text x="103" y="52" font-size="13" fill="#3d5a99" text-anchor="middle" font-weight="500">S</text>
+            <text x="177" y="52" font-size="13" fill="#2a7a5a" text-anchor="middle" font-weight="500">T</text>
+            <text x="140" y="14" font-size="9" fill="#888" text-anchor="middle">distance</text>
+            <text x="97" y="66" font-size="9" fill="#888" text-anchor="middle">speed</text>
+            <text x="183" y="66" font-size="9" fill="#888" text-anchor="middle">time</text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q21 Ratio -->
+    <div class="question">
+      <div class="q-num">21</div>
+      <div class="q-content">
+        <p class="q-text">Share £520 in the ratio 3 : 4 : 6.</p>
+        <div class="diagram">
+          <svg width="320" height="50" viewBox="0 0 320 50" font-family="DM Sans, sans-serif">
+            <rect x="10" y="10" width="300" height="22" rx="4" fill="#eef1f9" stroke="#3d5a99" stroke-width="1"/>
+            <!-- ratio blocks: 3+4+6=13 parts, 300/13≈23.1px each -->
+            <rect x="10" y="10" width="69" height="22" rx="4" fill="#3d5a99" opacity="0.25"/>
+            <rect x="79" y="10" width="92" height="22" rx="4" fill="#3d5a99" opacity="0.15"/>
+            <line x1="79" y1="10" x2="79" y2="32" stroke="#3d5a99" stroke-width="1"/>
+            <line x1="171" y1="10" x2="171" y2="32" stroke="#3d5a99" stroke-width="1"/>
+            <text x="44" y="25" font-size="11" fill="#3d5a99" text-anchor="middle" font-weight="500">3 parts</text>
+            <text x="125" y="25" font-size="11" fill="#3d5a99" text-anchor="middle" font-weight="500">4 parts</text>
+            <text x="245" y="25" font-size="11" fill="#3d5a99" text-anchor="middle" font-weight="500">6 parts</text>
+            <text x="160" y="46" font-size="10" fill="#888" text-anchor="middle">£520 total &mdash; 13 parts</text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+
+    <!-- Q22 Percentages -->
+    <div class="question">
+      <div class="q-num">22</div>
+      <div class="q-content">
+        <p class="q-text">A TV originally cost £650 and was sold for £494. Calculate the percentage loss. Then find the original price of a second TV sold for £561 after a 15% discount.</p>
+        <textarea class="ans-box" rows="4" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">3 marks</span>
+      </div>
+    </div>
+
+    <!-- Q23 Compound interest -->
+    <div class="question">
+      <div class="q-num">23</div>
+      <div class="q-content">
+        <p class="q-text">£2000 is invested at 3.5% compound interest per year. How much is it worth after 4 years? Give your answer to the nearest penny.</p>
+        <div class="diagram">
+          <svg width="300" height="80" viewBox="0 0 300 80" font-family="DM Sans, sans-serif">
+            <g font-size="11" fill="#555" text-anchor="middle">
+              <text x="30" y="25">Year 0</text>
+              <text x="30" y="40" fill="#1a1a2e" font-size="12">£2000</text>
+              <text x="105" y="25">Year 1</text>
+              <text x="105" y="40" fill="#3d5a99">×1.035</text>
+              <text x="180" y="25">Year 2</text>
+              <text x="180" y="40" fill="#3d5a99">×1.035</text>
+              <text x="255" y="25">Year 3</text>
+              <text x="255" y="40" fill="#3d5a99">×1.035</text>
+            </g>
+            <g stroke="#ccc" stroke-width="1" fill="none">
+              <path d="M50,36 Q77,20 85,36" marker-end="url(#sm)"/>
+              <path d="M125,36 Q152,20 160,36" marker-end="url(#sm)"/>
+              <path d="M200,36 Q227,20 235,36" marker-end="url(#sm)"/>
+            </g>
+            <defs>
+              <marker id="sm" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+                <path d="M0,0 L5,2.5 L0,5" fill="#aaa"/>
+              </marker>
+            </defs>
+            <text x="150" y="68" font-size="11" fill="#2a7a5a" text-anchor="middle">Formula: P × (1 + r)<sup>n</sup> = 2000 × 1.035<sup>4</sup></text>
+          </svg>
+        </div>
+        <textarea class="ans-box" rows="2" placeholder="Show your working…"></textarea>
+        <span class="marks-tag">2 marks</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="total-row">Total &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / 50 marks</div>
+
+  <!-- Answers bar -->
+  <div id="answers-bar" style="margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1.5rem;padding-bottom:3rem">
+    <div id="lock-ui" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--ink-light);text-transform:uppercase">Answers</span>
+      <input id="pw-input" type="password" placeholder="Enter password…" style="border:1px solid var(--rule);border-radius:6px;background:var(--surface);font-family:var(--sans);font-size:14px;color:var(--ink);padding:7px 12px;outline:none;width:200px;transition:border-color 0.2s"/>
+      <button onclick="unlockAnswers()" style="background:var(--ink);color:#fff;border:none;border-radius:6px;padding:8px 18px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer">Unlock</button>
+      <span id="pw-error" style="font-size:12px;color:#c0392b;display:none">Incorrect password</span>
+    </div>
+
+    <div id="answers-content" style="display:none;margin-top:1.25rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+        <span style="font-family:var(--serif);font-size:1.1rem;color:var(--ink)">Mark scheme</span>
+        <button onclick="toggleAll()" id="toggle-all-btn" style="font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:6px 14px;cursor:pointer;color:var(--ink-mid)">Show all</button>
+      </div>
+      <div id="answer-list"></div>
+    </div>
+  </div>
+
+</div><!-- /paper -->
+
+<script>
+const ANSWERS = [
+  {q:"1",marks:"2",parts:[{label:"(a) 2 d.p.",ans:"0.09"},{label:"(b) 3 s.f.",ans:"0.0847"}]},
+  {q:"2",marks:"3",ans:"360 = 2&sup3; &times; 3&sup2; &times; 5 &nbsp;|&nbsp; 252 = 2&sup2; &times; 3&sup2; &times; 7 &nbsp;|&nbsp; HCF = <strong>36</strong>"},
+  {q:"3",marks:"1",ans:"4.5 &times; 10&minus;&sup3; &lt; 3.2 &times; 10&minus;&sup2; &lt; 1.1 &times; 10&minus;&sup1;"},
+  {q:"4",marks:"2",ans:"<strong>7.2 &times; 10&sup3;</strong>"},
+  {q:"5",marks:"2",ans:"(5 &times; 20) &divide; 0.5 = <strong>200</strong>"},
+  {q:"6",marks:"2",ans:"7/3 &divide; 7/4 = 7/3 &times; 4/7 = 4/3 = <strong>1&frac13;</strong>"},
+  {q:"7",marks:"2",parts:[{label:"Lower bound",ans:"8.35 cm"},{label:"Upper bound",ans:"8.45 cm"}]},
+  {q:"8",marks:"3",ans:"10x &minus; 15 = 4x + 9 &rarr; 6x = 24 &rarr; <strong>x = 4</strong>"},
+  {q:"9",marks:"3",ans:"2(3x+2) + 2(x&minus;1) = 58 &rarr; 8x + 2 = 58 &rarr; 8x = 56 &rarr; <strong>x = 7</strong>"},
+  {q:"10",marks:"2",ans:"<strong>t = (v &minus; u) &divide; a</strong>"},
+  {q:"11",marks:"2",ans:"x&sup2; + 5x &minus; 3x &minus; 15 = <strong>x&sup2; + 2x &minus; 15</strong>"},
+  {q:"12",marks:"2",ans:"<strong>4x(3x &minus; 2)</strong>"},
+  {q:"13",marks:"3",parts:[{label:"(a)",ans:"x&sup3;"},{label:"(b)",ans:"y&sup1;&sup2;"},{label:"(c)",ans:"12a&sup3;b&sup4;"}]},
+  {q:"14",marks:"3",ans:"Add: 8x = 24 &rarr; <strong>x = 3</strong>. &nbsp;Sub back: 9 + 2y = 16 &rarr; <strong>y = 3.5</strong>"},
+  {q:"15",marks:"2",ans:"3n &lt; 15 &rarr; <strong>n &lt; 5</strong>. Open circle at 5, arrow pointing left."},
+  {q:"16",marks:"3",parts:[{label:"(a) Gradient",ans:"3"},{label:"(b) y-intercept",ans:"&minus;4"},{label:"(c) Equation",ans:"y = 3x + 7"}]},
+  {q:"17",marks:"3",parts:[{label:"Circumference",ans:"&pi; &times; 9.4 = <strong>29.5 cm</strong>"},{label:"Area",ans:"&pi; &times; 4.7&sup2; = <strong>69.4 cm&sup2;</strong>"}]},
+  {q:"18",marks:"3",parts:[{label:"(a) Volume",ans:"&pi; &times; 9 &times; 10 = <strong>282.7 cm&sup3;</strong>"},{label:"(b) Surface area",ans:"2&pi;(9) + 2&pi;(3)(10) = <strong>245.0 cm&sup2;</strong>"}]},
+  {q:"19",marks:"2",ans:"Sides = 360 &divide; 24 = <strong>15</strong>. &nbsp;Interior = 180 &minus; 24 = <strong>156&deg;</strong>"},
+  {q:"20",marks:"2",ans:"2.25 hr. &nbsp;Speed = 135 &divide; 2.25 = <strong>60 mph</strong>"},
+  {q:"21",marks:"2",ans:"13 parts. 1 part = &pound;40. &nbsp;<strong>&pound;120 : &pound;160 : &pound;240</strong>"},
+  {q:"22",marks:"3",ans:"Loss = 156 &divide; 650 &times; 100 = <strong>24%</strong>. &nbsp;Original = 561 &divide; 0.85 = <strong>&pound;660</strong>"},
+  {q:"23",marks:"2",ans:"2000 &times; 1.035&sup4; = <strong>&pound;2295.05</strong>"}
+];
+
+function buildAnswers() {
+  const list = document.getElementById('answer-list');
+  list.innerHTML = ANSWERS.map(a => {
+    const body = a.parts
+      ? a.parts.map(p => `<div style="margin-top:5px"><span style="font-family:var(--mono);font-size:11px;color:var(--ink-light)">${p.label}:</span> <span style="color:var(--mark);font-weight:500">${p.ans}</span></div>`).join('')
+      : `<div style="margin-top:4px;color:var(--mark);font-weight:500">${a.ans}</div>`;
+    return `<div class="ans-row" data-open="false" style="display:grid;grid-template-columns:32px 1fr auto;gap:0 1rem;align-items:start;padding:0.85rem 0;border-bottom:1px solid var(--rule)">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--ink-light);padding-top:2px">${a.q}</span>
+      <div class="ans-body" style="display:none;font-size:14px;line-height:1.6">${body}</div>
+      <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;padding-top:2px">
+        <span style="font-family:var(--mono);font-size:10px;color:var(--mark);background:var(--mark-light);border-radius:4px;padding:2px 7px">${a.marks}m</span>
+        <button class="reveal-btn" onclick="toggleOne(this)" style="font-family:var(--mono);font-size:10px;letter-spacing:0.05em;background:transparent;border:1px solid var(--rule);border-radius:5px;padding:4px 10px;cursor:pointer;color:var(--ink-mid)">Show</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleOne(btn) {
+  const row = btn.closest('.ans-row');
+  const body = row.querySelector('.ans-body');
+  const open = row.dataset.open === 'true';
+  body.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? 'Show' : 'Hide';
+  row.dataset.open = !open;
+}
+
+let allOpen = false;
+function toggleAll() {
+  allOpen = !allOpen;
+  document.querySelectorAll('.ans-row').forEach(row => {
+    row.querySelector('.ans-body').style.display = allOpen ? 'block' : 'none';
+    row.querySelector('.reveal-btn').textContent = allOpen ? 'Hide' : 'Show';
+    row.dataset.open = allOpen;
+  });
+  document.getElementById('toggle-all-btn').textContent = allOpen ? 'Hide all' : 'Show all';
+}
+
+function unlockAnswers() {
+  const val = document.getElementById('pw-input').value;
+  const err = document.getElementById('pw-error');
+  if (val === atob('b3BlbiBzZXNhbWU=')) {
+    document.getElementById('lock-ui').style.display = 'none';
+    err.style.display = 'none';
+    buildAnswers();
+    document.getElementById('answers-content').style.display = 'block';
+  } else {
+    err.style.display = 'inline';
+    const inp = document.getElementById('pw-input');
+    inp.style.borderColor = '#c0392b';
+    setTimeout(() => { inp.style.borderColor = ''; }, 1400);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('pw-input');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') unlockAnswers(); });
+});
+</script>
+
+<script>
+  const today = new Date();
+  const fmt = today.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('today-date').textContent = fmt;
+  document.getElementById('display-date').textContent = fmt;
+
+  function startPaper() {
+    const name = document.getElementById('student-name').value.trim() || '______________________';
+    document.getElementById('display-name').textContent = name;
+    document.getElementById('cover').style.display = 'none';
+    const paper = document.getElementById('paper');
+    paper.classList.add('visible');
+    window.scrollTo(0,0);
+    const sections = paper.querySelectorAll('.fade-up');
+    sections.forEach((el, i) => {
+      el.style.animationDelay = (0.05 + i * 0.08) + 's';
+      el.style.animationFillMode = 'both';
+    });
+  }
+
+  document.getElementById('student-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') startPaper();
+  });
+</script>
+</body>
+</html>
